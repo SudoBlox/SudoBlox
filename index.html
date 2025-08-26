@@ -1,1 +1,236 @@
-yo
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ozi Fawaz — Roblox Scripter Portfolio</title>
+  <meta name="description" content="Professional portfolio of Ozi Fawaz, Roblox scripter and game systems developer (Lua, networking, UI tweening)." />
+  <meta name="color-scheme" content="dark light">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070710; --bg2:#0c0c1a; --card:#0f1024; --muted:#a0a3b1; --text:#f5f7ff; --brand:#7c5cff; --brand2:#19d3da; --ring:rgba(124,92,255,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:radial-gradient(1200px 800px at 10% -10%,rgba(124,92,255,.25),transparent),radial-gradient(800px 700px at 110% 10%,rgba(25,211,218,.18),transparent),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;background:linear-gradient(180deg,rgba(7,7,16,.9),rgba(7,7,16,.5),transparent);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid rgba(255,255,255,.06)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .spark{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg at 50% 50%,var(--brand),var(--brand2),var(--brand));box-shadow:0 0 28px rgba(124,92,255,.55)}
+    .navlinks{display:flex;gap:18px}
+    .navlinks a{padding:8px 12px;border-radius:12px;color:var(--muted)}
+    .navlinks a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#5f3dff);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 30px rgba(124,92,255,.3);font-weight:600}
+    .btn.secondary{background:#141430}
+    .btn:hover{transform:translateY(-1px);}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px 0}
+    .hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:0 0 14px}
+    .hero p{color:var(--muted);font-size:18px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.04);color:#cdd0e3;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+    .badge-dot{width:8px;height:8px;border-radius:99px;background:radial-gradient(circle at 30% 30%,#fff, var(--brand));box-shadow:0 0 14px var(--brand)}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.06);border-radius:22px;box-shadow:0 10px 50px rgba(0,0,0,.35);}
+    .card.pad{padding:22px}
+
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .quick .item{padding:16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:14px;color:#cfd2e6}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{position:relative;overflow:hidden}
+    .project .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(25,211,218,.12));border-bottom:1px solid rgba(255,255,255,.06)}
+    .project h3{margin:12px 0 6px;font-size:18px}
+    .project p{margin:0;color:#cfd2e6;font-size:14px}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#cfd2e6}
+
+    .section-title{display:flex;align-items:center;gap:12px;margin:10px 0 16px}
+    .section-title .bar{width:30px;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+
+    .footer{margin-top:40px;padding:30px 0;color:#9aa0b8;font-size:14px;border-top:1px solid rgba(255,255,255,.06)}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      .quick{grid-template-columns:1fr}
+      nav .navlinks{display:none}
+    }
+
+    .hover-rise{transition:transform .25s ease, box-shadow .25s ease}
+    .hover-rise:hover{transform:translateY(-4px);box-shadow:0 16px 60px rgba(0,0,0,.45)}
+    .ring:hover{box-shadow:0 0 0 6px var(--ring)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><span class="spark" aria-hidden="true"></span> <span>Ozi Fawaz</span></div>
+        <div class="navlinks">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="btn" href="#contact" aria-label="Contact Ozi">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><span class="badge-dot"></span> Roblox Scripter • Systems Developer</span>
+        <h1>Clean, fast, and reliable Roblox systems.</h1>
+        <p>I build production-ready gameplay systems: combat, networking, UI, datastores, and polished moment-to-moment feel. Minimal code, maximal impact.</p>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn ring" href="#projects">View Projects</a>
+          <a class="btn secondary ring" href="#contact" style="color:#cfd2e6;">Hire Me</a>
+        </div>
+        <div class="quick">
+          <div class="item">✔ Parry/iframe combat with hitboxes</div>
+          <div class="item">✔ Optimized RemoteEvents & anti-exploits</div>
+          <div class="item">✔ UI tweening + dialogue systems</div>
+        </div>
+      </div>
+      <div class="card pad hover-rise" aria-hidden="true">
+        <div class="skills">
+          <span class="chip">Lua (Roblox)</span>
+          <span class="chip">OOP modules</span>
+          <span class="chip">RunService</span>
+          <span class="chip">RemoteEvent/Function</span>
+          <span class="chip">DataStore2</span>
+          <span class="chip">TweenService</span>
+          <span class="chip">Optimization</span>
+          <span class="chip">CFrame & Camera</span>
+          <span class="chip">Pathfinding</span>
+        </div>
+        <div style="margin-top:16px;color:#cfd2e6;font-size:14px;line-height:1.6">
+          Recent: FPS viewmodel sway fix, per-player cooldown module, NPC MoveTo pathing with smooth stops, and a dialogue typewriter with sfx.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="margin-top:26px">
+      <div class="section-title"><span class="bar"></span><h2 style="margin:0">Projects</h2></div>
+      <div class="grid">
+        <!-- Project Card -->
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Parry-Based Combat</h3>
+            <p>Server-authoritative parry windows, hitbox traces, lag compensation, and balanced stamina.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Demo</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Code (private on request)</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Dialogue + Tweened UI</h3>
+            <p>Typewriter text with sfx, skip/fast-forward, camera focus, and subtle UI motion.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Video</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Write-up</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>FPS Viewmodel Sway</h3>
+            <p>Camera-aligned sway & bob, adjustable damping per equip, and sprint transitions.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Clip</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Notes</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Per-Player Cooldowns</h3>
+            <p>ModuleScript API with dictionary backing and server validation; easy to plug into any tool.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Docs</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>NPC Pathfinding (MoveTo)</h3>
+            <p>Smooth follow with stop tolerance, obstacle re-path, and animation state blending.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Demo</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Write-up</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project hover-rise">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Anti-Exploit Remotes</h3>
+            <p>Validation layer, rate limiting, server-only authority, and structured responses.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#" target="_blank" rel="noopener">Overview</a>
+              <a class="btn secondary" href="#" target="_blank" rel="noopener">Checklist</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" style="margin-top:30px">
+      <div class="section-title"><span class="bar"></span><h2 style="margin:0">Skills & Tools</h2></div>
+      <div class="card pad">
+        <div class="skills">
+          <span class="chip">Roblox Lua</span><span class="chip">ModuleScripts</span><span class="chip">CollectionService</span><span class="chip">StreamingEnabled</span><span class="chip">Signal patterns</span><span class="chip">State machines</span><span class="chip">Camera & CFrame math</span><span class="chip">Profiling</span><span class="chip">DataStore2</span><span class="chip">Roact/Flipper (optional)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:30px">
+      <div class="section-title"><span class="bar"></span><h2 style="margin:0">Contact</h2></div>
+      <div class="card pad" style="display:grid; gap:14px">
+        <div style="color:#cfd2e6">Available for contract or team roles. Fast iterations, clean APIs, and smooth gameplay feel.</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+          <a class="btn" href="mailto:youremail@example.com" id="emailBtn">Email Me</a>
+          <button class="btn secondary" id="copyEmail" type="button">Copy Email</button>
+          <a class="btn secondary" href="https://github.com/yourgithub" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a class="btn secondary" href="https://www.roblox.com/users/0/profile" target="_blank" rel="noopener" aria-label="Roblox Profile">Roblox Profile</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">Download Résumé</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      <div>© <span id="y"></span> Ozi Fawaz — Roblox Scripter</div>
+    </footer>
+  </main>
+
+  <script>
+    // Tiny helpers
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const email = 'youremail@example.com';
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      try{ await navigator.clipboard.writeText(email); 
+           const btn = document.getElementById('copyEmail');
+           const old = btn.textContent; btn.textContent = 'Copied!';
+           setTimeout(()=> btn.textContent = old, 1200);
+      }catch(e){ alert('Copy failed. Email: '+email); }
+    });
+  </script>
+</body>
+</html>
